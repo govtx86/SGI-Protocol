@@ -42,3 +42,4 @@ transform = Transform3D(1, 0, 0, 0, 0.703458, 0.71073693, 0, -0.71073693, 0.7034
 environment = SubResource("Environment_6w3oj")
 
 [node name="Player" parent="." unique_id=22037632 instance=ExtResource("1_im37l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5789949, 0)

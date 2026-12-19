@@ -5,6 +5,22 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 height = 1.8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im37l"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p0vlq"]
+material = SubResource("StandardMaterial3D_im37l")
+size = Vector3(1, 0.20996094, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0vlq"]
+albedo_color = Color(1, 0.3195067, 0.15422696, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6fml"]
+material = SubResource("StandardMaterial3D_p0vlq")
+size = Vector3(1, 0.87316895, 0.50341797)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_806il"]
+
 [node name="Player" type="CharacterBody3D" unique_id=22037632]
 script = ExtResource("1_p0vlq")
 
@@ -13,6 +29,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_p0vlq")
 
 [node name="Head" type="Node3D" parent="." unique_id=171412903]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1648558270]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=177641967]
+transform = Transform3D(0.67113435, 0, 0, 0, 1, 0, 0, 0, 0.2817235, 0, 0, -0.38)
+mesh = SubResource("BoxMesh_p0vlq")
+
+[node name="Camera3D" type="Camera3D" parent="Head/MeshInstance3D" unique_id=1648558270]
+transform = Transform3D(1.4900147, 0, 0, 0, 1, 0, 0, 0, 3.5495796, 0, 0, 0.63794416)
+
+[node name="Gun" type="MeshInstance3D" parent="Head/MeshInstance3D/Camera3D" unique_id=795658285]
+transform = Transform3D(0.106043674, 0, 0, 0, 0.3307249, 0, 0, 0, 0.8152154, 0.4437654, -0.18471241, -0.467844)
+mesh = SubResource("BoxMesh_v6fml")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=701444647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_806il")

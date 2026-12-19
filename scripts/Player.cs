@@ -58,7 +58,7 @@ public partial class Player : CharacterBody3D
         }
 
         _targetVelocity.Y -= gravity * (float)delta;
-        if (Input.IsActionPressed("jump") && IsOnFloor())
+        if (Input.IsActionJustPressed("jump") && IsOnFloor())
         {
             _targetVelocity.Y = jumpSpeed;
         }

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://xq1aqikwbjy8"]
+
+[ext_resource type="PackedScene" uid="uid://dp75pge0rwti1" path="res://scenes/Player.tscn" id="1_im37l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4adyp"]
+albedo_color = Color(0.32421875, 0.32421875, 0.32421875, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w3oj"]
+albedo_color = Color(1, 0.74383867, 0.20769542, 1)
+metallic = 1.0
+metallic_specular = 1.0
+
+[sub_resource type="ExternalTexture" id="ExternalTexture_4bnm5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6w3oj"]
+panorama = SubResource("ExternalTexture_4bnm5")
+
+[sub_resource type="Sky" id="Sky_im37l"]
+sky_material = SubResource("PanoramaSkyMaterial_6w3oj")
+
+[sub_resource type="Environment" id="Environment_6w3oj"]
+background_mode = 1
+background_color = Color(0.7932229, 0.7255054, 0.8117647, 1)
+sky = SubResource("Sky_im37l")
+
+[node name="TestRoom" type="Node3D" unique_id=1932694088]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=510144344]
+use_collision = true
+size = Vector3(30, 1, 30)
+material = SubResource("StandardMaterial3D_4adyp")
+
+[node name="Crate" type="CSGBox3D" parent="." unique_id=1667984760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8484387, -2.724639)
+use_collision = true
+material = SubResource("StandardMaterial3D_6w3oj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=486757638]
+transform = Transform3D(1, 0, 0, 0, 0.703458, 0.71073693, 0, -0.71073693, 0.703458, -0.055922925, 3.5991516, 3.0906534)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1878043900]
+environment = SubResource("Environment_6w3oj")
+
+[node name="Player" parent="." unique_id=22037632 instance=ExtResource("1_im37l")]

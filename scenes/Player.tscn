@@ -23,6 +23,7 @@ size = Vector3(1, 0.87316895, 0.50341797)
 
 [node name="Player" type="CharacterBody3D" unique_id=22037632]
 script = ExtResource("1_p0vlq")
+gravity = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1169133446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

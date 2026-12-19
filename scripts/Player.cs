@@ -8,12 +8,17 @@ public partial class Player : CharacterBody3D
     public float WalkSpeed = 6.0f;
     [Export]
     public float SprintSpeed = 10.0f;
+    [Export]
+    public float jumpSpeed = 10.0f;
+    [Export]
+    public float gravity = 50.0f;
 
     [ExportGroup("Look")]
     [Export]
     public float xLookSensitivity = 2.5f;
     [Export]
     public float yLookSensitivity = 2.0f;
+
     private Node3D _head;
     private Vector3 _targetVelocity = Vector3.Zero;
 
@@ -34,6 +39,10 @@ public partial class Player : CharacterBody3D
             rotation.X = Mathf.Clamp(rotation.X, Mathf.DegToRad(-89f), Mathf.DegToRad(89f));
             _head.Rotation = rotation;
         }
+        else if (@event.IsActionPressed("ui_cancel"))
+        {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+        }
 
     }
 
@@ -47,6 +56,13 @@ public partial class Player : CharacterBody3D
         {
             speed = SprintSpeed;
         }
+
+        _targetVelocity.Y -= gravity * (float)delta;
+        if (Input.IsActionPressed("jump") && IsOnFloor())
+        {
+            _targetVelocity.Y = jumpSpeed;
+        }
+
         _targetVelocity.X = moveDirection.X * speed;
         _targetVelocity.Z = moveDirection.Z * speed;
         Velocity = _targetVelocity;

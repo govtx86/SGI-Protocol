@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dp75pge0rwti1"]
 
 [ext_resource type="Script" uid="uid://bg7p028mucfps" path="res://scripts/Player.cs" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://7jni60a3jxhx" path="res://scripts/WeaponCamera.cs" id="2_3li8b"]
+[ext_resource type="Script" uid="uid://bmq3h4hvqw7d4" path="res://scripts/Weapon.cs" id="3_mdl7e"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 height = 1.8
@@ -12,6 +14,8 @@ albedo_color = Color(0, 0, 0, 1)
 material = SubResource("StandardMaterial3D_im37l")
 size = Vector3(1, 0.20996094, 1)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_806il"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0vlq"]
 albedo_color = Color(1, 0.3195067, 0.15422696, 1)
 
@@ -19,11 +23,10 @@ albedo_color = Color(1, 0.3195067, 0.15422696, 1)
 material = SubResource("StandardMaterial3D_p0vlq")
 size = Vector3(1, 0.87316895, 0.50341797)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_806il"]
-
 [node name="Player" type="CharacterBody3D" unique_id=22037632]
 script = ExtResource("1_p0vlq")
-jumpSpeed = 15.0
+JumpHeight = 1.5
+PushForce = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1169133446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -37,12 +40,38 @@ transform = Transform3D(0.67113435, 0, 0, 0, 1, 0, 0, 0, 0.2817235, 0, 0, -0.38)
 mesh = SubResource("BoxMesh_p0vlq")
 
 [node name="Camera3D" type="Camera3D" parent="Head/MeshInstance3D" unique_id=1648558270]
-transform = Transform3D(1.4900147, 0, 0, 0, 1, 0, 0, 0, 3.5495796, 0, 0, 0.63794416)
-
-[node name="Gun" type="MeshInstance3D" parent="Head/MeshInstance3D/Camera3D" unique_id=795658285]
-transform = Transform3D(0.106043674, 0, 0, 0, 0.3307249, 0, 0, 0, 0.8152154, 0.4437654, -0.18471241, -0.467844)
-mesh = SubResource("BoxMesh_v6fml")
+cull_mask = 1048573
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=701444647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_806il")
+
+[node name="WeaponLayer" type="CanvasLayer" parent="." unique_id=2115881193]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="WeaponLayer" unique_id=1944444482]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="WeaponLayer/SubViewportContainer" unique_id=370672652]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="WeaponCamera" type="Camera3D" parent="WeaponLayer/SubViewportContainer/SubViewport" unique_id=2140983199 node_paths=PackedStringArray("MainCamera")]
+cull_mask = 1047554
+script = ExtResource("2_3li8b")
+MainCamera = NodePath("../../../../Head/MeshInstance3D/Camera3D")
+
+[node name="WeaponHolder" type="Node3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1620255912]
+script = ExtResource("3_mdl7e")
+
+[node name="Gun" type="MeshInstance3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera/WeaponHolder" unique_id=795658285]
+transform = Transform3D(0.106043674, 0, 0, 0, 0.3307249, 0, 0, 0, 0.8152154, 0.591, -0.265, -0.586)
+layers = 2
+mesh = SubResource("BoxMesh_v6fml")

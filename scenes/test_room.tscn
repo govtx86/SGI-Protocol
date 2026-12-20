@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://xq1aqikwbjy8"]
 
+[ext_resource type="Texture2D" uid="uid://bgcrgbuoq0tsn" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_black_512x512.png" id="1_4adyp"]
 [ext_resource type="PackedScene" uid="uid://dp75pge0rwti1" path="res://scenes/Player.tscn" id="1_im37l"]
+[ext_resource type="Texture2D" uid="uid://5e432dieaaa8" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_orange_512x512.png" id="2_h8avn"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4adyp"]
-albedo_color = Color(0.32421875, 0.32421875, 0.32421875, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w3oj"]
-albedo_color = Color(1, 0.74383867, 0.20769542, 1)
-metallic = 1.0
-metallic_specular = 1.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nwgk4"]
+albedo_texture = ExtResource("1_4adyp")
+uv1_scale = Vector3(10, 10, 10)
 
 [sub_resource type="ExternalTexture" id="ExternalTexture_4bnm5"]
 
@@ -23,23 +21,38 @@ background_mode = 1
 background_color = Color(0.7932229, 0.7255054, 0.8117647, 1)
 sky = SubResource("Sky_im37l")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8avn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw2d6"]
+albedo_texture = ExtResource("2_h8avn")
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_vqwjj"]
+material = SubResource("StandardMaterial3D_cw2d6")
+
 [node name="TestRoom" type="Node3D" unique_id=1932694088]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=510144344]
 use_collision = true
 size = Vector3(30, 1, 30)
-material = SubResource("StandardMaterial3D_4adyp")
-
-[node name="Crate" type="CSGBox3D" parent="." unique_id=1667984760]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8484387, -2.724639)
-use_collision = true
-material = SubResource("StandardMaterial3D_6w3oj")
+material = SubResource("StandardMaterial3D_nwgk4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=486757638]
 transform = Transform3D(1, 0, 0, 0, 0.703458, 0.71073693, 0, -0.71073693, 0.703458, -0.055922925, 3.5991516, 3.0906534)
+shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1878043900]
 environment = SubResource("Environment_6w3oj")
 
 [node name="Player" parent="." unique_id=22037632 instance=ExtResource("1_im37l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5789949, 0)
+
+[node name="Crate" type="RigidBody3D" parent="." unique_id=1058509130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.734646, -3.8949416)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate" unique_id=1513669316]
+shape = SubResource("BoxShape3D_h8avn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate" unique_id=1962786029]
+mesh = SubResource("BoxMesh_vqwjj")

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://xq1aqikwbjy8"]
 
 [ext_resource type="Texture2D" uid="uid://bgcrgbuoq0tsn" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_black_512x512.png" id="1_4adyp"]
-[ext_resource type="PackedScene" uid="uid://dp75pge0rwti1" path="res://scenes/Player.tscn" id="1_im37l"]
+[ext_resource type="PackedScene" uid="uid://dp75pge0rwti1" path="res://scenes/player/Player.tscn" id="1_im37l"]
 [ext_resource type="Texture2D" uid="uid://5e432dieaaa8" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_orange_512x512.png" id="2_h8avn"]
+[ext_resource type="PackedScene" uid="uid://b5tfjdtw2i45m" path="res://scenes/ui/pause_menu.tscn" id="4_vqwjj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nwgk4"]
 albedo_texture = ExtResource("1_4adyp")
@@ -49,10 +50,15 @@ environment = SubResource("Environment_6w3oj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5789949, 0)
 
 [node name="Crate" type="RigidBody3D" parent="." unique_id=1058509130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.734646, -3.8949416)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.613289, -3.8949416)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Crate" unique_id=1513669316]
 shape = SubResource("BoxShape3D_h8avn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Crate" unique_id=1962786029]
 mesh = SubResource("BoxMesh_vqwjj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=184626033]
+layer = 10
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=853736925 instance=ExtResource("4_vqwjj")]

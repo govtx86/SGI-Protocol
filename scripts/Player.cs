@@ -34,13 +34,14 @@ public partial class Player : CharacterBody3D
     {
         _head = GetNode<Node3D>("Head");
         _gravity = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
-        _jumpVelocity = Mathf.Sqrt(2f* _gravity * JumpHeight);
+        _jumpVelocity = Mathf.Sqrt(2f * _gravity * JumpHeight);
         // _jumpVelocity = _gravity * TimeToApex;
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (PauseMenu.IsOpen) return;
         if (@event is InputEventMouseMotion motion)
         {
             RotateY(-motion.Relative.X * xLookSensitivity * 0.001f);
@@ -50,27 +51,23 @@ public partial class Player : CharacterBody3D
             rotation.X = Mathf.Clamp(rotation.X, Mathf.DegToRad(-89f), Mathf.DegToRad(89f));
             _head.Rotation = rotation;
         }
-        else if (@event.IsActionPressed("ui_cancel"))
-        {
-            Input.MouseMode = Input.MouseModeEnum.Visible;
-        }
-
     }
 
     public override void _PhysicsProcess(double delta)
     {
         float deltaTime = (float)delta;
         bool isOnFloor = IsOnFloor();
+        bool jumpPressed = !PauseMenu.IsOpen && Input.IsActionJustPressed("jump");
 
         _coyote = isOnFloor ? CoyoteTime : _coyote - deltaTime;
-        _jumpBuffer = Input.IsActionJustPressed("jump") ? JumpBuffer : _jumpBuffer - deltaTime;
+        _jumpBuffer = jumpPressed ? JumpBuffer : _jumpBuffer - deltaTime;
 
         Vector3 velocity = Velocity;
 
         if (!isOnFloor)
         {
             float g = _gravity;
-            if (velocity.Y < 0f || !Input.IsActionPressed("jump"))
+            if (velocity.Y < 0f || jumpPressed)
             {
                 g *= FallGravityMultiplier;
             }
@@ -84,7 +81,7 @@ public partial class Player : CharacterBody3D
             _jumpBuffer = 0f;
         }
 
-        var inputDirection = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
+        var inputDirection = PauseMenu.IsOpen ? Vector2.Zero : Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
         Vector3 moveDirection = (GlobalTransform.Basis * new Vector3(inputDirection.X, 0, inputDirection.Y)).Normalized();
         var speed = Input.IsActionPressed("sprint") ? SprintSpeed : WalkSpeed;
 

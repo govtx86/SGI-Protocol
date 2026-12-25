@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dp75pge0rwti1"]
 
-[ext_resource type="Script" uid="uid://bg7p028mucfps" path="res://scripts/Player.cs" id="1_p0vlq"]
-[ext_resource type="Script" uid="uid://7jni60a3jxhx" path="res://scripts/WeaponCamera.cs" id="2_3li8b"]
-[ext_resource type="Script" uid="uid://bmq3h4hvqw7d4" path="res://scripts/Weapon.cs" id="3_mdl7e"]
+[ext_resource type="Script" uid="uid://bg7p028mucfps" path="res://scripts/Player.cs" id="1_4kuee"]
+[ext_resource type="Script" uid="uid://7jni60a3jxhx" path="res://scripts/WeaponCamera.cs" id="2_524rm"]
+[ext_resource type="Script" uid="uid://bmq3h4hvqw7d4" path="res://scripts/Weapon.cs" id="3_tpg5x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 height = 1.8
@@ -24,7 +24,7 @@ material = SubResource("StandardMaterial3D_p0vlq")
 size = Vector3(1, 0.87316895, 0.50341797)
 
 [node name="Player" type="CharacterBody3D" unique_id=22037632]
-script = ExtResource("1_p0vlq")
+script = ExtResource("1_4kuee")
 JumpHeight = 1.5
 PushForce = 2.0
 
@@ -65,11 +65,11 @@ render_target_update_mode = 4
 
 [node name="WeaponCamera" type="Camera3D" parent="WeaponLayer/SubViewportContainer/SubViewport" unique_id=2140983199 node_paths=PackedStringArray("MainCamera")]
 cull_mask = 1047554
-script = ExtResource("2_3li8b")
+script = ExtResource("2_524rm")
 MainCamera = NodePath("../../../../Head/MeshInstance3D/Camera3D")
 
 [node name="WeaponHolder" type="Node3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1620255912]
-script = ExtResource("3_mdl7e")
+script = ExtResource("3_tpg5x")
 
 [node name="Gun" type="MeshInstance3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera/WeaponHolder" unique_id=795658285]
 transform = Transform3D(0.106043674, 0, 0, 0, 0.3307249, 0, 0, 0, 0.8152154, 0.591, -0.265, -0.586)

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cchlaycisdn6a"]
+
+[ext_resource type="Script" uid="uid://cutn2s8jo40mm" path="res://scripts/MainMenu.cs" id="1_0ebjn"]
+[ext_resource type="FontFile" uid="uid://dn0020w0dxqp6" path="res://resources/fonts/Jost-VariableFont_wght.ttf" id="1_fsom3"]
+
+[sub_resource type="FontVariation" id="FontVariation_pu0qw"]
+base_font = ExtResource("1_fsom3")
+variation_opentype = {
+2003265652: 800
+}
+
+[sub_resource type="Theme" id="Theme_0ebjn"]
+
+[sub_resource type="FontVariation" id="FontVariation_4i048"]
+base_font = ExtResource("1_fsom3")
+variation_opentype = {
+2003265652: 700
+}
+
+[node name="MainMenu" type="Control" unique_id=2133109989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ebjn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=535761054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09375, 0.09375, 0.09375, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1513494077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=510434371]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=734233128]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pu0qw")
+theme_override_font_sizes/font_size = 60
+text = "Zombies Knockoff"
+
+[node name="Play" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=152044958]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_0ebjn")
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 50
+text = "Play"
+
+[node name="Settings" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1226368250]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 50
+text = "Settings"
+
+[node name="Quit" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=369973291]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 50
+text = "Quit"

@@ -39,7 +39,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 transform = Transform3D(0.67113435, 0, 0, 0, 1, 0, 0, 0, 0.2817235, 0, 0, -0.38)
 mesh = SubResource("BoxMesh_p0vlq")
 
-[node name="Camera3D" type="Camera3D" parent="Head/MeshInstance3D" unique_id=1648558270]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1648558270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.38)
 cull_mask = 1048573
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=701444647]
@@ -64,9 +65,10 @@ size = Vector2i(1280, 720)
 render_target_update_mode = 4
 
 [node name="WeaponCamera" type="Camera3D" parent="WeaponLayer/SubViewportContainer/SubViewport" unique_id=2140983199 node_paths=PackedStringArray("MainCamera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0412042, 1.297714, 0)
 cull_mask = 1047554
 script = ExtResource("2_524rm")
-MainCamera = NodePath("../../../../Head/MeshInstance3D/Camera3D")
+MainCamera = NodePath("../../../../Head/Camera3D")
 
 [node name="WeaponHolder" type="Node3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1620255912]
 script = ExtResource("3_tpg5x")

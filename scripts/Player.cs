@@ -1,5 +1,4 @@
 using Godot;
-using System;
 
 public partial class Player : CharacterBody3D
 {
@@ -7,12 +6,11 @@ public partial class Player : CharacterBody3D
     [Export] public float WalkSpeed = 6.0f;
     [Export] public float SprintSpeed = 10.0f;
     [Export] public float GroundAcceleration = 70.0f;
-    [Export] public float GroundDeceleration = 90.0f;
+    [Export] public float GroundDeceleration = 35.0f;
 
     [ExportGroup("Air")]
     [Export] public float AirAcceleration = 25.0f;
     [Export] public float JumpHeight = 1.2f;
-    // [Export] public float TimeToApex = 0.25f;
     [Export] public float FallGravityMultiplier = 1.6f;
     [Export] public float CoyoteTime = 0.1f;
     [Export] public float JumpBuffer = 0.12f;
@@ -35,7 +33,6 @@ public partial class Player : CharacterBody3D
         _head = GetNode<Node3D>("Head");
         _gravity = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
         _jumpVelocity = Mathf.Sqrt(2f * _gravity * JumpHeight);
-        // _jumpVelocity = _gravity * TimeToApex;
         Input.MouseMode = Input.MouseModeEnum.Captured;
     }
 
@@ -57,17 +54,16 @@ public partial class Player : CharacterBody3D
     {
         float deltaTime = (float)delta;
         bool isOnFloor = IsOnFloor();
-        bool jumpPressed = !PauseMenu.IsOpen && Input.IsActionJustPressed("jump");
 
         _coyote = isOnFloor ? CoyoteTime : _coyote - deltaTime;
-        _jumpBuffer = jumpPressed ? JumpBuffer : _jumpBuffer - deltaTime;
+        _jumpBuffer = !PauseMenu.IsOpen && Input.IsActionJustPressed("jump") ? JumpBuffer : _jumpBuffer - deltaTime;
 
         Vector3 velocity = Velocity;
 
         if (!isOnFloor)
         {
             float g = _gravity;
-            if (velocity.Y < 0f || jumpPressed)
+            if (velocity.Y < 0f || (!PauseMenu.IsOpen && !Input.IsActionPressed("jump")))
             {
                 g *= FallGravityMultiplier;
             }
@@ -89,7 +85,7 @@ public partial class Player : CharacterBody3D
 
         if (isOnFloor)
         {
-            float acceleration = moveDirection != Vector3.Zero ? GroundAcceleration : AirAcceleration;
+            float acceleration = moveDirection != Vector3.Zero ? GroundAcceleration : GroundDeceleration;
             horizontal = horizontal.MoveToward(moveDirection * speed, acceleration * deltaTime);
         }
         else if (moveDirection != Vector3.Zero)

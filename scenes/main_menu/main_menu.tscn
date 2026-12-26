@@ -35,7 +35,8 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.09375, 0.09375, 0.09375, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=1513494077]
+[node name="MainMenuContainer" type="CenterContainer" parent="." unique_id=1513494077]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -43,16 +44,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=510434371]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuContainer" unique_id=510434371]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=734233128]
+[node name="Label" type="Label" parent="MainMenuContainer/VBoxContainer" unique_id=734233128]
 layout_mode = 2
 theme_override_fonts/font = SubResource("FontVariation_pu0qw")
 theme_override_font_sizes/font_size = 60
 text = "Zombies Knockoff"
 
-[node name="Play" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=152044958]
+[node name="Play" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=152044958]
 unique_name_in_owner = true
 layout_mode = 2
 theme = SubResource("Theme_0ebjn")
@@ -61,7 +62,16 @@ theme_override_fonts/font = SubResource("FontVariation_4i048")
 theme_override_font_sizes/font_size = 50
 text = "Play"
 
-[node name="Settings" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1226368250]
+[node name="Multiplayer" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=223172422]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_0ebjn")
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 50
+text = "Multiplayer"
+
+[node name="Settings" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=1226368250]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
@@ -69,10 +79,109 @@ theme_override_fonts/font = SubResource("FontVariation_4i048")
 theme_override_font_sizes/font_size = 50
 text = "Settings"
 
-[node name="Quit" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=369973291]
+[node name="Quit" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=369973291]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
 theme_override_fonts/font = SubResource("FontVariation_4i048")
 theme_override_font_sizes/font_size = 50
 text = "Quit"
+
+[node name="MultiplayerPanelContainer" type="CenterContainer" parent="." unique_id=1255318269]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MultiplayerPanelContainer" unique_id=725366924]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MultiplayerPanelContainer/PanelContainer" unique_id=1174127279]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer" unique_id=1033819861]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1642475824]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pu0qw")
+theme_override_font_sizes/font_size = 30
+text = "Multiplayer"
+
+[node name="NameEdit" type="LineEdit" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1600776417]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 25
+placeholder_text = "Enter your username.."
+
+[node name="Address" type="Label" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=124315167]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pu0qw")
+theme_override_font_sizes/font_size = 25
+text = "Address"
+
+[node name="AddressEdit" type="LineEdit" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1486184470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 25
+text = "localhost:7777"
+
+[node name="Status" type="Label" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1330415146]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_pu0qw")
+theme_override_font_sizes/font_size = 25
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=737949872]
+layout_mode = 2
+
+[node name="Join" type="Button" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1189379455]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = SubResource("Theme_0ebjn")
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 30
+text = "Join"
+
+[node name="Spacer" type="Control" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1684091976]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Host" type="Button" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=506623016]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = SubResource("Theme_0ebjn")
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 30
+text = "Host"
+
+[node name="MultiplayerBack" type="Button" parent="MultiplayerPanelContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=162634380]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_0ebjn")
+theme_override_colors/font_color = Color(0.72265625, 0.72265625, 0.72265625, 1)
+theme_override_fonts/font = SubResource("FontVariation_4i048")
+theme_override_font_sizes/font_size = 25
+text = "Back"

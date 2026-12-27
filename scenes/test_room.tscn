@@ -4,12 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://dp75pge0rwti1" path="res://scenes/player/Player.tscn" id="1_im37l"]
 [ext_resource type="Texture2D" uid="uid://5e432dieaaa8" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_orange_512x512.png" id="2_h8avn"]
 [ext_resource type="Texture2D" uid="uid://cnxexk4rkb75l" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_pink_512x512.png" id="4_mous7"]
-[ext_resource type="PackedScene" uid="uid://b5tfjdtw2i45m" path="res://scenes/ui/pause_menu.tscn" id="4_vqwjj"]
 [ext_resource type="Script" uid="uid://d3f8x56b58nvd" path="res://scripts/TargetDummy.cs" id="5_503t6"]
 [ext_resource type="Texture2D" uid="uid://cxxbiidqy1hnk" path="res://addons/godot-prototype-texture/PNG/checker_512x512/checker_cyan_512x512.png" id="7_sg3ht"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nwgk4"]
 albedo_texture = ExtResource("1_4adyp")
+emission = Color(0.28125, 0.28125, 0.28125, 1)
+emission_energy_multiplier = 1.67
 uv1_scale = Vector3(20, 20, 20)
 
 [sub_resource type="ExternalTexture" id="ExternalTexture_4bnm5"]
@@ -23,37 +24,72 @@ sky_material = SubResource("PanoramaSkyMaterial_6w3oj")
 [sub_resource type="Environment" id="Environment_6w3oj"]
 background_mode = 1
 background_color = Color(0.44057012, 0.68880385, 0.8359375, 1)
+background_energy_multiplier = 0.1
 sky = SubResource("Sky_im37l")
 ambient_light_source = 2
 ambient_light_color = Color(0.6875, 0.625062, 0.5548438, 1)
 tonemap_mode = 2
 tonemap_exposure = 0.65
+glow_enabled = true
+glow_intensity = 2.0
+glow_bloom = 0.1
+glow_hdr_threshold = 0.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8avn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw2d6"]
 albedo_texture = ExtResource("2_h8avn")
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 3.0
 uv1_offset = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_vqwjj"]
 material = SubResource("StandardMaterial3D_cw2d6")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crnqe"]
+albedo_texture = ExtResource("2_h8avn")
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 10.0
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_mous7"]
+material = SubResource("StandardMaterial3D_crnqe")
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_1vsk4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4ekl"]
 albedo_texture = ExtResource("4_mous7")
+emission_enabled = true
+emission = Color(0.63529414, 0.14509805, 0.3254902, 1)
+emission_energy_multiplier = 4.0
 uv1_scale = Vector3(3, 3, 3)
 
 [sub_resource type="SphereMesh" id="SphereMesh_uny8x"]
 material = SubResource("StandardMaterial3D_i4ekl")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sg3ht"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_uny8x"]
+material = SubResource("StandardMaterial3D_sg3ht")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15s11"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mous7"]
+emission_enabled = true
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_sg3ht"]
+material = SubResource("StandardMaterial3D_mous7")
+size = Vector3(0.6876221, 0.15551758, 0.40039063)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1vsk4"]
 albedo_texture = ExtResource("7_sg3ht")
+emission = Color(0.19215687, 0.5019608, 0.3019608, 1)
+emission_energy_multiplier = 3.0
 uv1_scale = Vector3(3, 40, 1)
 
 [node name="TestRoom" type="Node3D" unique_id=1932694088]
@@ -66,6 +102,7 @@ material = SubResource("StandardMaterial3D_nwgk4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=486757638]
 transform = Transform3D(1, 0, 0, 0, 0.703458, 0.71073693, 0, -0.71073693, 0.703458, -0.055922925, 19.95096, 11.404678)
+visible = false
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1878043900]
@@ -91,6 +128,24 @@ shape = SubResource("BoxShape3D_h8avn")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Crate2" unique_id=1002195766]
 mesh = SubResource("BoxMesh_vqwjj")
 
+[node name="Crate4" type="RigidBody3D" parent="." unique_id=903790485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8366234, 4.091593, 3.451719)
+mass = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crate4" unique_id=1734362000]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("BoxShape3D_h8avn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crate4" unique_id=980547249]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_mous7")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Crate4" unique_id=109042123]
+light_color = Color(1, 0, 0, 1)
+light_energy = 5.0
+shadow_enabled = true
+omni_range = 4.0
+
 [node name="Crate3" type="RigidBody3D" parent="." unique_id=390889775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4536939, 2.6050446, -3.8949416)
 
@@ -109,13 +164,14 @@ shape = SubResource("SphereShape3D_1vsk4")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=2037345861]
 mesh = SubResource("SphereMesh_uny8x")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=184626033]
-layer = 10
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=853736925 instance=ExtResource("4_vqwjj")]
+[node name="OmniLight3D" type="OmniLight3D" parent="Ball" unique_id=1747694835]
+light_color = Color(0.63529414, 0.14509805, 0.3254902, 1)
+light_energy = 10.0
+shadow_enabled = true
+omni_range = 3.0
 
 [node name="TargetDummy" type="StaticBody3D" parent="." unique_id=2053152593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6212046, -6.0702405)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2056662, -6.0702405)
 script = ExtResource("5_503t6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TargetDummy" unique_id=1497086905]
@@ -123,6 +179,15 @@ mesh = SubResource("CapsuleMesh_uny8x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TargetDummy" unique_id=1051334836]
 shape = SubResource("CapsuleShape3D_15s11")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TargetDummy" unique_id=923171913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06341553, 0.48971128, 0.3791809)
+mesh = SubResource("BoxMesh_sg3ht")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="TargetDummy/MeshInstance3D2" unique_id=763259529]
+light_color = Color(0, 0, 1, 1)
+light_energy = 10.0
+shadow_enabled = true
 
 [node name="Wall" type="CSGBox3D" parent="." unique_id=350433461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.5, 0)

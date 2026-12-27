@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bmq3h4hvqw7d4" path="res://scripts/Weapon.cs" id="3_tpg5x"]
 [ext_resource type="Resource" uid="uid://ogp4fk6uv6y1" path="res://resources/weapons/pistol.tres" id="4_524rm"]
 [ext_resource type="Script" uid="uid://p36wsrl3k6v3" path="res://scripts/Crosshair.cs" id="5_tpg5x"]
+[ext_resource type="Shader" uid="uid://b5utkekbn25y4" path="res://shaders/cinematic.gdshader" id="6_c3xxp"]
+[ext_resource type="PackedScene" uid="uid://b5tfjdtw2i45m" path="res://scenes/ui/pause_menu.tscn" id="7_npwbq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 height = 1.8
@@ -24,6 +26,20 @@ albedo_color = Color(1, 0.3195067, 0.15422696, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_v6fml"]
 material = SubResource("StandardMaterial3D_p0vlq")
 size = Vector3(1, 0.87316895, 0.50341797)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpg5x"]
+shader = ExtResource("6_c3xxp")
+shader_parameter/aberration = 0.004
+shader_parameter/streak_threshold = 0.85
+shader_parameter/streak_intensity = 0.8
+shader_parameter/streak_length = 0.35
+shader_parameter/streak_tint = Color(0.35, 0.55, 1, 1)
+shader_parameter/flare_threshold = 0.9
+shader_parameter/flare_intensity = 0.35
+shader_parameter/ghost_count = 4
+shader_parameter/ghost_dispersal = 0.35
+shader_parameter/halo_width = 0.45
+shader_parameter/flare_chroma = 0.015
 
 [node name="Player" type="CharacterBody3D" unique_id=22037632]
 script = ExtResource("1_4kuee")
@@ -84,6 +100,7 @@ layers = 2
 mesh = SubResource("BoxMesh_v6fml")
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=26565557]
+layer = 3
 
 [node name="Crosshair" type="Control" parent="HUDLayer" unique_id=1877171734]
 layout_mode = 3
@@ -94,3 +111,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_tpg5x")
+
+[node name="PostFX" type="CanvasLayer" parent="." unique_id=1077021167]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="PostFX" unique_id=1058514063]
+material = SubResource("ShaderMaterial_tpg5x")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=288212923]
+layer = 10
+
+[node name="PauseMenu" parent="PauseLayer" unique_id=853736925 instance=ExtResource("7_npwbq")]

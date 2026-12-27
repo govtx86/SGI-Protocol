@@ -36,7 +36,6 @@ grow_vertical = 2
 color = Color(0.09375, 0.09375, 0.09375, 1)
 
 [node name="MainMenuContainer" type="CenterContainer" parent="." unique_id=1513494077]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,6 +87,7 @@ theme_override_font_sizes/font_size = 50
 text = "Quit"
 
 [node name="MultiplayerPanelContainer" type="CenterContainer" parent="." unique_id=1255318269]
+visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 1
 anchors_preset = 15

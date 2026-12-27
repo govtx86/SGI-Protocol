@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bg7p028mucfps" path="res://scripts/Player.cs" id="1_4kuee"]
 [ext_resource type="Script" uid="uid://7jni60a3jxhx" path="res://scripts/WeaponCamera.cs" id="2_524rm"]
 [ext_resource type="Script" uid="uid://bmq3h4hvqw7d4" path="res://scripts/Weapon.cs" id="3_tpg5x"]
+[ext_resource type="Resource" uid="uid://ogp4fk6uv6y1" path="res://resources/weapons/pistol.tres" id="4_524rm"]
+[ext_resource type="Script" uid="uid://p36wsrl3k6v3" path="res://scripts/Crosshair.cs" id="5_tpg5x"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p0vlq"]
 height = 1.8
@@ -70,10 +72,25 @@ cull_mask = 1047554
 script = ExtResource("2_524rm")
 MainCamera = NodePath("../../../../Head/Camera3D")
 
-[node name="WeaponHolder" type="Node3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1620255912]
+[node name="WeaponHolder" type="Node3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera" unique_id=1620255912 node_paths=PackedStringArray("MainCamera", "Owner3D")]
 script = ExtResource("3_tpg5x")
+MainCamera = NodePath("../../../../../Head/Camera3D")
+Owner3D = NodePath("../../../../..")
+Data = ExtResource("4_524rm")
 
 [node name="Gun" type="MeshInstance3D" parent="WeaponLayer/SubViewportContainer/SubViewport/WeaponCamera/WeaponHolder" unique_id=795658285]
 transform = Transform3D(0.106043674, 0, 0, 0, 0.3307249, 0, 0, 0, 0.8152154, 0.591, -0.265, -0.586)
 layers = 2
 mesh = SubResource("BoxMesh_v6fml")
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=26565557]
+
+[node name="Crosshair" type="Control" parent="HUDLayer" unique_id=1877171734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_tpg5x")

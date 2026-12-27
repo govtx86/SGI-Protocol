@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ogp4fk6uv6y1"]
+
+[ext_resource type="Script" uid="uid://mmcoj5nhvmvs" path="res://scripts/WeaponData.cs" id="1_1vsk4"]
+
+[resource]
+script = ExtResource("1_1vsk4")
+ImpactForce = 20.0
+metadata/_custom_type_script = "uid://mmcoj5nhvmvs"
